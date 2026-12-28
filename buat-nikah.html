@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Buat Undangan Pernikahan</title>
+<style>body{font:1rem system-ui,sans-serif;max-width:40rem;margin:auto;padding:1rem}label{display:block;margin:.8rem 0}input,select,textarea{display:block;width:100%;box-sizing:border-box;padding:.6rem;font:inherit}input[type=color]{height:3rem;padding:.2rem}button{padding:.8rem 1rem;font-weight:700}a{word-break:break-all}</style></head><body>
+<h1>Buat Undangan Pernikahan</h1><div id="f"></div><button id="go">Unduh data &amp; buat link</button><div id="hasil"></div>
+<script>
+const F=[["kode","Kode acara (huruf kecil, angka, -)"],["pria","Nama mempelai pria"],["ortuPria","Orang tua mempelai pria"],["wanita","Nama mempelai wanita"],["ortuWanita","Orang tua mempelai wanita"],["tanggal","Tanggal","date"],["zona","Zona waktu","zona"],
+["n1","Acara 1","text","Pemberkatan Nikah"],["j1","Jam acara 1","time"],["t1","Tempat acara 1"],["a1","Alamat acara 1"],["n2","Acara 2 (boleh kosong)","text","Resepsi"],["j2","Jam acara 2","time"],["t2","Tempat acara 2"],["a2","Alamat acara 2"],
+["warna","Warna dress code (menjadi warna tema)","color","#8A9A7B"],["dressNama","Nama warna dress code"],["kutipan","Ayat / kutipan","area"],["sumber","Sumber kutipan"],
+["fotoUtama","File foto berdua","text","foto/berdua.jpg"],["fotoPria","File foto pria","text","foto/pria.jpg"],["fotoWanita","File foto wanita","text","foto/wanita.jpg"],
+["galeri","Galeri: satu per baris (file foto, file mp4, atau link YouTube; keterangan setelah tanda |)","area"],["turut","Turut mengundang: satu nama per baris; judul kelompok diakhiri tanda :","area"],
+["rekening","Rekening tanda kasih (boleh kosong)","area"],["wa","WhatsApp konfirmasi (62...)"],["musik","File musik (boleh kosong)"],["tamu","Daftar tamu, satu per baris","area"]];
+const $=id=>document.getElementById(id);
+F.forEach(([id,t,j="text",v=""])=>{const l=document.createElement("label"),i=document.createElement(j==="area"?"textarea":j==="zona"?"select":"input");l.textContent=t;i.id=id;
+ if(j==="zona")[["+09:00","WIT"],["+08:00","WITA"],["+07:00","WIB"]].forEach(([a,b])=>i.add(new Option(b,a)));else{if(j!=="area")i.type=j;else i.rows=4;i.value=v}
+ l.append(i);$("f").append(l)});
+$("go").onclick=()=>{const d={};F.forEach(([id])=>d[id]=$(id).value.trim());
+ if(!/^[a-z0-9-]+$/.test(d.kode)||["pria","wanita","tanggal","j1","t1"].some(k=>!d[k])){$("hasil").textContent="Lengkapi kode, nama kedua mempelai, tanggal, serta jam dan tempat acara 1.";return}
+ d.acara=[1,2].filter(n=>d["j"+n]).map(n=>({nama:d["n"+n],jam:d["j"+n],tempat:d["t"+n],alamat:d["a"+n]}));
+ const tamu=d.tamu.split("\n").map(x=>x.trim()).filter(Boolean),kode=d.kode;
+ d.galeri=d.galeri.split("\n").filter(x=>x.trim());d.wa=d.wa.replace(/\D/g,"");
+ delete d.tamu;delete d.kode;[1,2].forEach(n=>["n","j","t","a"].forEach(k=>delete d[k+n]));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.download=kode+".json";a.click();
+ $("hasil").replaceChildren(...(tamu.length?tamu:[""]).map(n=>{const u=new URL("nikah.html",location.href);u.searchParams.set("acara",kode);if(n)u.searchParams.set("to",n);const p=document.createElement("p"),l=document.createElement("a");l.href=l.textContent=u.href;p.append(l);return p}))};
+</script></body></html>

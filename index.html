@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Undangan Pernikahan</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Parisienne&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--dc:#8A9A7B;--on:#111;--paper:color-mix(in srgb,var(--dc) 9%,#fff);--deep:color-mix(in srgb,var(--dc) 40%,#151515)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:1rem/1.7 Karla,sans-serif;background:var(--paper);color:var(--deep);text-align:center}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;margin:.3em 0;line-height:1.3}h2{font-size:1.9rem}
+.nama{font-family:Parisienne,cursive;font-size:clamp(2.6rem,12vw,4.5rem);line-height:1.15}
+section{padding:3.5rem 1.25rem}section>*{max-width:36rem;margin-inline:auto}
+.warna{background:var(--dc);color:var(--on)}
+.lengkung{display:block;width:min(100%,19rem);aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0;margin:1.5rem auto;border:1px solid currentColor;padding:.5rem}
+a.btn,button{display:inline-block;margin:.3rem;padding:.75rem 1.4rem;border:1px solid var(--deep);border-radius:999px;background:var(--deep);color:#fff;font:700 .95rem Karla,sans-serif;text-decoration:none;cursor:pointer}
+#sampul{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1rem}
+.pintu{position:absolute;top:0;bottom:0;width:50.2%;background:var(--dc);transition:transform 1.3s ease}
+.kiri{left:0}.kanan{right:0}#sampul .isi{position:relative;color:var(--on);transition:opacity .4s}
+#sampul.buka{pointer-events:none;visibility:hidden;transition:visibility 0s 1.3s}.buka .kiri{transform:translateX(-100%)}.buka .kanan{transform:translateX(100%)}.buka .isi{opacity:0}
+.hitung{display:flex;justify-content:center;gap:1.5rem}.hitung b{display:block;font:400 2rem Marcellus,serif}
+.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.5rem}
+.galeri figure{margin:0}.galeri img,.galeri video,.galeri iframe{width:100%;aspect-ratio:3/4;object-fit:cover;border:0;display:block}.galeri img{cursor:zoom-in}
+dialog{border:0;padding:0;background:none}dialog img{max-width:92vw;max-height:88vh}dialog::backdrop{background:#000d}
+input,select,textarea{width:100%;padding:.7rem;margin:.3rem 0;font:inherit;border:1px solid var(--deep);border-radius:.4rem}
+#musik{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:10}
+[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div id="sampul"><div class="pintu kiri"></div><div class="pintu kanan"></div><div class="isi"><p>Undangan Pernikahan</p><div class="nama" data-t="pasangan"></div><p>Kepada Yth.<br><b id="tamu">Bapak/Ibu/Saudara/i</b></p><button id="bukaBtn">Buka undangan</button></div></div>
+<main>
+<section class="warna"><p>Kami akan menikah</p><h1 class="nama" data-t="pasangan"></h1><p data-t="tanggalTeks"></p><img class="lengkung" data-img="fotoUtama" alt="Foto kedua mempelai"></section>
+<section><p data-t="kutipan"></p><p><b data-t="sumber"></b></p></section>
+<section class="warna"><h2>Kedua mempelai</h2><img class="lengkung" data-img="fotoPria" alt="Mempelai pria"><h3 class="nama" data-t="pria"></h3><p data-t="ortuPria"></p><p class="nama">&amp;</p><img class="lengkung" data-img="fotoWanita" alt="Mempelai wanita"><h3 class="nama" data-t="wanita"></h3><p data-t="ortuWanita"></p></section>
+<section><h2>Menuju hari bahagia</h2><div class="hitung" id="hitung"></div><div id="acara"></div><a class="btn" id="peta" target="_blank" rel="noopener">Buka peta lokasi</a><a class="btn" id="kalender" target="_blank" rel="noopener">Simpan ke kalender</a></section>
+<section class="warna" id="secDress"><h2>Dress code</h2><p data-t="dressNama"></p></section>
+<section id="secGaleri"><h2>Galeri kami</h2><div class="galeri" id="galeri"></div></section>
+<section class="warna" id="secTurut"><h2>Turut mengundang</h2><div id="turut"></div></section>
+<section id="secHadiah"><h2>Tanda kasih</h2><p data-t="rekening" style="white-space:pre-line"></p></section>
+<section id="secRsvp"><h2>Konfirmasi kehadiran</h2><div><input id="rNama" placeholder="Nama Anda" aria-label="Nama"><select id="rHadir" aria-label="Kehadiran"><option>Hadir</option><option>Tidak dapat hadir</option></select><textarea id="rPesan" rows="3" placeholder="Ucapan dan doa" aria-label="Ucapan"></textarea><button id="kirim">Kirim lewat WhatsApp</button></div></section>
+<section class="warna"><p>Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p><p class="nama" data-t="pasangan"></p></section>
+</main>
+<button id="musik" hidden>Musik</button><dialog id="besar" onclick="this.close()"><img alt="Foto diperbesar"></dialog><audio id="lagu" loop></audio>
+<script>
+const $=id=>document.getElementById(id), el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+const P=new URLSearchParams(location.search), kode=(P.get("acara")||"").replace(/[^a-z0-9-]/g,"");
+const contoh={pria:"Yohanes",wanita:"Maria",ortuPria:"Putra dari Bapak … dan Ibu …",ortuWanita:"Putri dari Bapak … dan Ibu …",tanggal:"2027-06-12",zona:"+09:00",
+kutipan:"Demikianlah mereka bukan lagi dua, melainkan satu.",sumber:"Matius 19:6",
+acara:[{nama:"Pemberkatan Nikah",jam:"10:00",tempat:"Nama gereja",alamat:"Jayapura"},{nama:"Resepsi",jam:"18:00",tempat:"Nama gedung",alamat:"Jayapura"}],
+warna:"#8A9A7B",dressNama:"Sage green",galeri:[],turut:"Keluarga mempelai pria:\nKel. Bapak …\nKeluarga mempelai wanita:\nKel. Bapak …",rekening:"",wa:""};
+function tampil(d){
+ const s=document.documentElement.style, h=/^#[0-9a-f]{6}$/i.test(d.warna)?d.warna:"#8A9A7B";
+ const lin=[1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16)/255;return c<=.04?c/12.92:((c+.055)/1.055)**2.4});
+ s.setProperty("--dc",h);s.setProperty("--on",.2126*lin[0]+.7152*lin[1]+.0722*lin[2]>.18?"#111":"#fff");
+ d.pasangan=d.pria+" & "+d.wanita;document.title="Pernikahan "+d.pasangan;
+ const tgl=new Date(d.tanggal+"T00:00:00");d.tanggalTeks=tgl.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=d[e.dataset.t]||"");
+ document.querySelectorAll("[data-img]").forEach(e=>{e.onerror=()=>e.hidden=true;d[e.dataset.img]?e.src=d[e.dataset.img]:e.hidden=true});
+ const zl={"+09:00":"WIT","+08:00":"WITA","+07:00":"WIB"}[d.zona];
+ d.acara.forEach(a=>$("acara").append(el("h3",a.nama),el("p",`${d.tanggalTeks}, pukul ${a.jam} ${zl}`),el("p",a.tempat+", "+a.alamat)));
+ const a=d.acara[0], lok=encodeURIComponent(a.tempat+", "+a.alamat), mulai=new Date(`${d.tanggal}T${a.jam}:00${d.zona}`);
+ $("peta").href="https://www.google.com/maps/search/?api=1&query="+lok;
+ const f=x=>x.toISOString().replace(/[-:]|\.\d{3}/g,"");
+ $("kalender").href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Pernikahan "+d.pasangan)}&dates=${f(mulai)}/${f(new Date(+mulai+108e5))}&location=${lok}`;
+ const jalan=()=>{let t=Math.max(0,mulai-Date.now())/1000;$("hitung").replaceChildren(...[["hari",86400],["jam",3600],["menit",60],["detik",1]].map(([n,v])=>{const k=el("div");k.append(el("b",Math.floor(t/v)),n);t%=v;return k}))};jalan();setInterval(jalan,1000);
+ d.galeri.forEach(g=>{const [u,ket]=g.split("|").map(x=>x.trim()), yt=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/)([\w-]{11})/);let m;
+  if(yt){m=el("iframe");m.src="https://www.youtube.com/embed/"+yt[1];m.allowFullscreen=true;m.title=ket||"Video"}
+  else if(/\.(mp4|webm|mov)$/i.test(u)){m=el("video");m.src=u;m.controls=true;m.playsInline=true;m.preload="metadata"}
+  else{m=el("img");m.src=u;m.alt=ket||"Foto mempelai";m.loading="lazy";m.onclick=()=>{$("besar").firstChild.src=u;$("besar").showModal()}}
+  const fg=el("figure");fg.append(m);if(ket)fg.append(el("figcaption",ket));$("galeri").append(fg)});
+ (d.turut||"").split("\n").map(x=>x.trim()).filter(Boolean).forEach(x=>$("turut").append(x.endsWith(":")?el("h3",x.slice(0,-1)):el("div",x)));
+ $("secGaleri").hidden=!d.galeri.length;$("secTurut").hidden=!d.turut;$("secHadiah").hidden=!d.rekening;$("secDress").hidden=!d.dressNama;$("secRsvp").hidden=!d.wa;
+ $("kirim").onclick=()=>window.open(`https://wa.me/${d.wa}?text=${encodeURIComponent(`Konfirmasi ${d.pasangan}\nNama: ${$("rNama").value}\nKehadiran: ${$("rHadir").value}\nUcapan: ${$("rPesan").value}`)}`);
+ if(d.musik)$("lagu").src=d.musik;
+}
+if(P.get("to")){$("tamu").textContent=P.get("to");$("rNama").value=P.get("to")}
+$("bukaBtn").onclick=()=>{$("sampul").classList.add("buka");const l=$("lagu");if(l.getAttribute("src")){$("musik").hidden=false;l.play().catch(()=>{})}};
+$("musik").onclick=()=>{const l=$("lagu");l.paused?l.play():l.pause()};
+(kode?fetch(`acara/${kode}.json`,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}):Promise.resolve(contoh)).then(tampil).catch(()=>{$("sampul").querySelector(".isi").textContent="Data undangan tidak ditemukan. Periksa kembali tautannya."});
+</script></body></html>

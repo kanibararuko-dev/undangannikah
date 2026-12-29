@@ -3,21 +3,32 @@
 <h1>Buat Undangan Pernikahan</h1><div id="f"></div><button id="go">Unduh data &amp; buat link</button><div id="hasil"></div>
 <script>
 const F=[["kode","Kode acara (huruf kecil, angka, -)"],["pria","Nama mempelai pria"],["ortuPria","Orang tua mempelai pria"],["wanita","Nama mempelai wanita"],["ortuWanita","Orang tua mempelai wanita"],["tanggal","Tanggal","date"],["zona","Zona waktu","zona"],
-["n1","Acara 1","text","Pemberkatan Nikah"],["j1","Jam acara 1","time"],["t1","Tempat acara 1"],["a1","Alamat acara 1"],["n2","Acara 2 (boleh kosong)","text","Resepsi"],["j2","Jam acara 2","time"],["t2","Tempat acara 2"],["a2","Alamat acara 2"],
+["n1","Acara 1","text","Pemberkatan Nikah"],["j1","Jam acara 1","time"],["t1","Tempat acara 1"],["a1","Alamat acara 1"],["m1","Lokasi Google Maps acara 1: tempel link Bagikan atau koordinat (-2.53,140.71)"],["n2","Acara 2 (boleh kosong)","text","Resepsi"],["j2","Jam acara 2","time"],["t2","Tempat acara 2"],["a2","Alamat acara 2"],["m2","Lokasi Google Maps acara 2: tempel link Bagikan atau koordinat (-2.53,140.71)"],
 ["warna","Warna dress code (menjadi warna tema)","color","#8A9A7B"],["dressNama","Nama warna dress code"],["kutipan","Ayat / kutipan","area"],["sumber","Sumber kutipan"],
-["fotoUtama","File foto berdua","text","foto/berdua.jpg"],["fotoPria","File foto pria","text","foto/pria.jpg"],["fotoWanita","File foto wanita","text","foto/wanita.jpg"],
-["galeri","Galeri: satu per baris (file foto, file mp4, atau link YouTube; keterangan setelah tanda |)","area"],["turut","Turut mengundang: satu nama per baris; judul kelompok diakhiri tanda :","area"],
+["fotoUtama","Foto berdua","file"],["fotoPria","Foto pria","file"],["fotoWanita","Foto wanita","file"],["foto","Foto galeri (boleh pilih banyak)","file"],
+["galeri","Video galeri: satu per baris (link YouTube atau file mp4, keterangan setelah |)","area"],["turut","Turut mengundang: satu nama per baris; judul kelompok diakhiri tanda :","area"],
 ["rekening","Rekening: Bank | Nomor | Nama (satu per baris)","area"],["alamatHadiah","Alamat kirim hadiah (nama, HP, alamat)","area"],["salam","Salam pembuka","text","Salam sejahtera"],["cerita","Love Story: satu per baris, format Judul: cerita","area"],["igPria","Link Instagram pria (https://...)"],["igWanita","Link Instagram wanita (https://...)"],["live","Link live streaming (https://...)"],["wa","WhatsApp konfirmasi (62...)"],["musik","File musik (boleh kosong)"],["script","URL Apps Script buku tamu (diakhiri /exec)"],["tamu","Daftar tamu, satu per baris","area"]];
 const $=id=>document.getElementById(id);
 F.forEach(([id,t,j="text",v=""])=>{const l=document.createElement("label"),i=document.createElement(j==="area"?"textarea":j==="zona"?"select":"input");l.textContent=t;i.id=id;
- if(j==="zona")[["+09:00","WIT"],["+08:00","WITA"],["+07:00","WIB"]].forEach(([a,b])=>i.add(new Option(b,a)));else{if(j!=="area")i.type=j;else i.rows=4;i.value=v}
+ if(j==="zona")[["+09:00","WIT"],["+08:00","WITA"],["+07:00","WIB"]].forEach(([a,b])=>i.add(new Option(b,a)));else if(j==="file"){i.type=j;i.accept="image/*";i.multiple=id==="foto"}else{if(j!=="area")i.type=j;else i.rows=4;i.value=v}
+ if(j!=="file"){try{i.value=localStorage.getItem("nk_"+id)??i.value}catch{}i.addEventListener("input",()=>{try{localStorage.setItem("nk_"+id,i.value)}catch{}})}
  l.append(i);$("f").append(l)});
-$("go").onclick=()=>{const d={};F.forEach(([id])=>d[id]=$(id).value.trim());
+const kecil=async f=>{const g=await createImageBitmap(f),k=Math.min(1,1100/Math.max(g.width,g.height)),c=document.createElement("canvas");c.width=g.width*k;c.height=g.height*k;c.getContext("2d").drawImage(g,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.8)};
+const unduh=(nama,isi,tipe)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([isi],{type:tipe}));a.download=nama;a.click()};
+$("go").onclick=async()=>{const d={};F.forEach(([id])=>d[id]=$(id).value.trim());
  if(!/^[a-z0-9-]+$/.test(d.kode)||["pria","wanita","tanggal","j1","t1"].some(k=>!d[k])){$("hasil").textContent="Lengkapi kode, nama kedua mempelai, tanggal, serta jam dan tempat acara 1.";return}
- d.acara=[1,2].filter(n=>d["j"+n]).map(n=>({nama:d["n"+n],jam:d["j"+n],tempat:d["t"+n],alamat:d["a"+n]}));
+ d.acara=[1,2].filter(n=>d["j"+n]).map(n=>({nama:d["n"+n],jam:d["j"+n],tempat:d["t"+n],alamat:d["a"+n],peta:d["m"+n]}));
  const tamu=d.tamu.split("\n").map(x=>x.trim()).filter(Boolean),kode=d.kode;
  d.galeri=d.galeri.split("\n").filter(x=>x.trim());d.wa=d.wa.replace(/\D/g,"");
- delete d.tamu;delete d.kode;[1,2].forEach(n=>["n","j","t","a"].forEach(k=>delete d[k+n]));
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.download=kode+".json";a.click();
- $("hasil").replaceChildren(...(tamu.length?tamu:[""]).map(n=>{const u=new URL("nikah.html",location.href);u.searchParams.set("acara",kode);if(n)u.searchParams.set("to",n);const p=document.createElement("p"),l=document.createElement("a");l.href=l.textContent=u.href;p.append(l);return p}))};
+ delete d.tamu;delete d.kode;[1,2].forEach(n=>["n","j","t","a","m"].forEach(k=>delete d[k+n]));
+ try{$("hasil").textContent="Memproses foto…";
+  for(const k of ["fotoUtama","fotoPria","fotoWanita"]){const f=$(k).files[0];d[k]=f?await kecil(f):""}
+  const g=[];for(const f of $("foto").files)g.push(await kecil(f));d.galeri=[...g,...d.galeri];delete d.foto}
+ catch{$("hasil").textContent="Ada foto yang tidak bisa dibaca. Gunakan format JPG atau PNG.";return}
+ unduh(kode+".json",JSON.stringify(d),"application/json");
+ const daftar=(tamu.length?tamu:[""]).map(n=>{const u=new URL("nikah.html",location.href);u.searchParams.set("acara",kode);if(n)u.searchParams.set("to",n);return[n||"Umum",u.href]});
+ const teks=daftar.map(([n,u],i)=>`${i+1}. ${n}\r\n${u}\r\n`).join("\r\n");
+ const t=document.createElement("button");t.textContent="Unduh semua link (Notepad)";t.onclick=()=>unduh("link-"+kode+".txt","\ufeff"+teks,"text/plain");
+ const pre=document.createElement("pre");pre.style.whiteSpace="pre-wrap";pre.textContent=teks;
+ $("hasil").replaceChildren(t,pre)};
 </script></body></html>

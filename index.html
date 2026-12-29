@@ -19,6 +19,7 @@ a.btn,button{display:inline-block;margin:.3rem;padding:.75rem 1.4rem;border:1px 
 .galeri figure{margin:0}.galeri img,.galeri video,.galeri iframe{width:100%;aspect-ratio:3/4;object-fit:cover;border:0;display:block}.galeri img{cursor:zoom-in}
 dialog{border:0;padding:0;background:none}dialog img{max-width:92vw;max-height:88vh}dialog::backdrop{background:#000d}
 input,select,textarea{width:100%;padding:.7rem;margin:.3rem 0;font:inherit;border:1px solid var(--deep);border-radius:.4rem}
+#daftar{max-height:24rem;overflow:auto;margin-top:1rem;text-align:left}.ucapan{border-top:1px solid;padding:.6rem 0;white-space:pre-line;overflow-wrap:anywhere}
 #musik{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:10}
 [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
@@ -32,8 +33,9 @@ input,select,textarea{width:100%;padding:.7rem;margin:.3rem 0;font:inherit;borde
 <section id="secGaleri"><h2>Galeri kami</h2><div class="galeri" id="galeri"></div></section>
 <section class="warna" id="secTurut"><h2>Turut mengundang</h2><div id="turut"></div></section>
 <section id="secHadiah"><h2>Tanda kasih</h2><p data-t="rekening" style="white-space:pre-line"></p></section>
-<section id="secRsvp"><h2>Konfirmasi kehadiran</h2><div><input id="rNama" placeholder="Nama Anda" aria-label="Nama"><select id="rHadir" aria-label="Kehadiran"><option>Hadir</option><option>Tidak dapat hadir</option></select><textarea id="rPesan" rows="3" placeholder="Ucapan dan doa" aria-label="Ucapan"></textarea><button id="kirim">Kirim lewat WhatsApp</button></div></section>
+
 <section class="warna"><p>Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p><p class="nama" data-t="pasangan"></p></section>
+<section id="secTamu"><h2>Buku tamu &amp; ucapan</h2><div><input id="rNama" placeholder="Nama Anda" aria-label="Nama" maxlength="60"><select id="rHadir" aria-label="Kehadiran"><option>Hadir</option><option>Tidak dapat hadir</option></select><textarea id="rPesan" rows="3" placeholder="Ucapan selamat dan doa" aria-label="Ucapan" maxlength="500"></textarea><button id="simpan">Kirim ucapan</button><button id="kirim">Konfirmasi lewat WhatsApp</button><p id="status" role="status"></p></div><div id="daftar"></div></section>
 </main>
 <button id="musik" hidden>Musik</button><dialog id="besar" onclick="this.close()"><img alt="Foto diperbesar"></dialog><audio id="lagu" loop></audio>
 <script>
@@ -43,6 +45,8 @@ const contoh={pria:"Yohanes",wanita:"Maria",ortuPria:"Putra dari Bapak … dan I
 kutipan:"Demikianlah mereka bukan lagi dua, melainkan satu.",sumber:"Matius 19:6",
 acara:[{nama:"Pemberkatan Nikah",jam:"10:00",tempat:"Nama gereja",alamat:"Jayapura"},{nama:"Resepsi",jam:"18:00",tempat:"Nama gedung",alamat:"Jayapura"}],
 warna:"#8A9A7B",dressNama:"Sage green",galeri:[],turut:"Keluarga mempelai pria:\nKel. Bapak …\nKeluarga mempelai wanita:\nKel. Bapak …",rekening:"",wa:""};
+const bingkai=t=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="300" height="400" fill="#ccc"/><text x="150" y="205" font-family="sans-serif" font-size="22" text-anchor="middle" fill="#333">${t}</text></svg>`)+"|"+t;
+contoh.galeri=["Foto prewedding","Foto lamaran","Video singkat","Foto keluarga"].map(bingkai);
 function tampil(d){
  const s=document.documentElement.style, h=/^#[0-9a-f]{6}$/i.test(d.warna)?d.warna:"#8A9A7B";
  const lin=[1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16)/255;return c<=.04?c/12.92:((c+.055)/1.055)**2.4});
@@ -64,7 +68,16 @@ function tampil(d){
   else{m=el("img");m.src=u;m.alt=ket||"Foto mempelai";m.loading="lazy";m.onclick=()=>{$("besar").firstChild.src=u;$("besar").showModal()}}
   const fg=el("figure");fg.append(m);if(ket)fg.append(el("figcaption",ket));$("galeri").append(fg)});
  (d.turut||"").split("\n").map(x=>x.trim()).filter(Boolean).forEach(x=>$("turut").append(x.endsWith(":")?el("h3",x.slice(0,-1)):el("div",x)));
- $("secGaleri").hidden=!d.galeri.length;$("secTurut").hidden=!d.turut;$("secHadiah").hidden=!d.rekening;$("secDress").hidden=!d.dressNama;$("secRsvp").hidden=!d.wa;
+ $("secGaleri").hidden=!d.galeri.length;$("secTurut").hidden=!d.turut;$("secHadiah").hidden=!d.rekening;$("secDress").hidden=!d.dressNama;const demo=!kode, url=d.script||"";
+ $("kirim").hidden=!d.wa;$("simpan").hidden=!url&&!demo;$("secTamu").hidden=!url&&!demo&&!d.wa;
+ const kartu=u=>{const k=el("div");k.className="ucapan";k.append(el("b",u.nama),el("small"," · "+u.hadir),el("div",u.pesan));return k};
+ const muat=()=>fetch(url+"?acara="+kode).then(r=>r.json()).then(x=>$("daftar").replaceChildren(...x.map(kartu))).catch(()=>{$("status").textContent="Ucapan belum dapat dimuat."});
+ if(demo)$("daftar").append(kartu({nama:"Contoh tamu",hadir:"Hadir",pesan:"Selamat menempuh hidup baru. Tuhan memberkati."}));else if(url)muat();
+ $("simpan").onclick=()=>{const u={nama:$("rNama").value.trim(),hadir:$("rHadir").value,pesan:$("rPesan").value.trim()};
+  if(!u.nama||!u.pesan){$("status").textContent="Isi nama dan ucapan terlebih dahulu.";return}
+  if(demo){$("daftar").prepend(kartu(u));$("status").textContent="Ini contoh, ucapan tidak disimpan.";$("rPesan").value="";return}
+  $("simpan").disabled=true;$("status").textContent="Mengirim…";
+  fetch(url,{method:"POST",body:new URLSearchParams({...u,acara:kode})}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;$("status").textContent="Ucapan terkirim. Terima kasih.";$("rPesan").value="";muat()}).catch(()=>{$("status").textContent="Ucapan gagal terkirim. Coba lagi."}).finally(()=>{$("simpan").disabled=false})};
  $("kirim").onclick=()=>window.open(`https://wa.me/${d.wa}?text=${encodeURIComponent(`Konfirmasi ${d.pasangan}\nNama: ${$("rNama").value}\nKehadiran: ${$("rHadir").value}\nUcapan: ${$("rPesan").value}`)}`);
  if(d.musik)$("lagu").src=d.musik;
 }

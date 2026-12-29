@@ -36,6 +36,7 @@ body,#sampul{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 main section>:not(.bunga){transition:opacity 1.6s ease,transform 1.6s ease,filter 1.6s ease}.sembunyi>:not(.bunga){opacity:0;transform:scale(.96);filter:blur(6px)}
 .peta{width:100%;height:15rem;border:0;border-radius:1rem}
 @media(prefers-reduced-motion:reduce){.goyang{animation:none}}
+.busana{display:flex;justify-content:center;gap:2.5rem;background:var(--paper);color:var(--deep);border-radius:999px 999px 1rem 1rem;padding:2rem 1rem 1rem;max-width:22rem}.busana figure{margin:0}.busana svg{width:6rem}
 </style></head><body>
 <div id="sampul"><div class="pintu kiri"></div><div class="pintu kanan"></div><div class="isi"><p>The Wedding of</p><img class="lengkung" data-img="fotoUtama" alt="" style="width:9rem;margin:.5rem auto"><div class="nama" data-t="pasangan"></div><p>Kepada Yth.<br><b id="tamu">Bapak/Ibu/Saudara/i</b></p><button id="bukaBtn">Buka undangan</button></div></div>
 <main>
@@ -45,7 +46,7 @@ main section>:not(.bunga){transition:opacity 1.6s ease,transform 1.6s ease,filte
 <section id="secCerita"><h2>Love Story</h2><div id="cerita"></div></section>
 <section id="date"><h2>Save the Date</h2><div class="hitung" id="hitung"></div><div id="acara"></div><a class="btn" id="kalender" target="_blank" rel="noopener">Simpan ke kalender</a></section>
 <section class="warna" id="secLive"><h2>Live Streaming</h2><p>Saksikan acara kami secara daring.</p><a class="btn" data-link="live">Tonton siaran</a></section>
-<section class="warna" id="secDress"><h2>Dress code</h2><p data-t="dressNama"></p></section>
+<section class="warna" id="secDress"><h2>Dress code</h2><p data-t="dressNama"></p><div class="busana"><figure><svg viewBox="0 0 100 180" aria-hidden="true" stroke="var(--deep)" stroke-width="1.5" stroke-linejoin="round"><circle cx="50" cy="22" r="17" fill="#b9805c"/><path fill="#222" d="M33 20C32-2 68-2 67 20Q50 8 33 20Z"/><path fill="var(--dc)" d="M37 42H63L82 56L90 112L77 115L70 78V108H30V78L23 115L10 112L18 56Z"/><path fill="var(--w2)" d="M39 42H61L50 84Z"/><path fill="var(--deep)" d="M47 45H53L55 68L50 76L45 68Z"/><path fill="#333" d="M31 108H69L66 170H54L50 125L46 170H34Z"/></svg><figcaption>Pria</figcaption></figure><figure><svg viewBox="0 0 100 180" aria-hidden="true" stroke="var(--deep)" stroke-width="1.5" stroke-linejoin="round"><path fill="#222" d="M28 40C16 0 84 0 72 40Z"/><circle cx="50" cy="23" r="16" fill="#b9805c"/><path fill="#222" d="M34 20Q50-2 66 20Q50 12 34 20Z"/><path fill="#b9805c" d="M39 154V170H46V154ZM54 154V170H61V154Z"/><path fill="var(--dc)" d="M37 43Q50 54 63 43L78 90L69 93L63 71L62 84L84 158Q50 170 16 158L38 84L37 71L31 93L22 90Z"/><path fill="var(--w2)" d="M38 80H62L63 89H37Z"/></svg><figcaption>Wanita</figcaption></figure></div></section>
 <section id="galeriSec"><h2>Galeri kami</h2><div class="galeri" id="galeri"></div></section>
 <section class="warna" id="secTurut"><h2>Turut mengundang</h2><div id="turut"></div></section>
 <section id="secHadiah"><h2>Amplop Digital</h2><p>Doa restu Anda sangat berarti. Jika ingin memberi tanda kasih, silakan melalui:</p><details><summary class="btn">Kirim Hadiah</summary><div id="rek"></div><p data-t="alamatHadiah" style="white-space:pre-line"></p></details></section>
@@ -69,7 +70,7 @@ function petaAcara(a){const m=(a.peta||"").trim(),k=/^-?\d+(\.\d+)?\s*,\s*-?\d+(
 function tampil(d){
  const s=document.documentElement.style, h=/^#[0-9a-f]{6}$/i.test(d.warna)?d.warna:"#8A9A7B";
  const lin=[1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16)/255;return c<=.04?c/12.92:((c+.055)/1.055)**2.4});
- s.setProperty("--dc",h);s.setProperty("--on",.2126*lin[0]+.7152*lin[1]+.0722*lin[2]>.18?"#111":"#fff");
+ s.setProperty("--dc",h);s.setProperty("--w2",/^#[0-9a-f]{6}$/i.test(d.warna2)?d.warna2:"#ffffff");s.setProperty("--on",.2126*lin[0]+.7152*lin[1]+.0722*lin[2]>.18?"#111":"#fff");
  d.pasangan=d.pria+" & "+d.wanita;document.title="Pernikahan "+d.pasangan;
  const tgl=new Date(d.tanggal+"T00:00:00");d.tanggalTeks=tgl.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=d[e.dataset.t]||"");

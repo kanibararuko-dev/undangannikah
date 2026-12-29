@@ -20,23 +20,30 @@ a.btn,button{display:inline-block;margin:.3rem;padding:.75rem 1.4rem;border:1px 
 dialog{border:0;padding:0;background:none}dialog img{max-width:92vw;max-height:88vh}dialog::backdrop{background:#000d}
 input,select,textarea{width:100%;padding:.7rem;margin:.3rem 0;font:inherit;border:1px solid var(--deep);border-radius:.4rem}
 #daftar{max-height:24rem;overflow:auto;margin-top:1rem;text-align:left}.ucapan{border-top:1px solid;padding:.6rem 0;white-space:pre-line;overflow-wrap:anywhere}
-#musik{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:10}
+body{padding-bottom:4rem}main section{position:relative;overflow:hidden}.bunga{position:absolute;width:7rem;opacity:.45;pointer-events:none;margin:0}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;background:var(--deep);padding-bottom:env(safe-area-inset-bottom,0px)}nav a{flex:1;color:#fff;text-decoration:none;font-size:.8rem;padding:.8rem 0}
+.kartu{border:1px solid;border-radius:1rem;padding:1rem;margin:1rem auto}
+main section>:not(.bunga){transition:opacity .8s,transform .8s}.sembunyi>:not(.bunga){opacity:0;transform:translateY(2rem)}
+#musik{position:fixed;right:1rem;bottom:calc(4.5rem + env(safe-area-inset-bottom,0px));z-index:10}
 [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
-<div id="sampul"><div class="pintu kiri"></div><div class="pintu kanan"></div><div class="isi"><p>Undangan Pernikahan</p><div class="nama" data-t="pasangan"></div><p>Kepada Yth.<br><b id="tamu">Bapak/Ibu/Saudara/i</b></p><button id="bukaBtn">Buka undangan</button></div></div>
+<div id="sampul"><div class="pintu kiri"></div><div class="pintu kanan"></div><div class="isi"><p>The Wedding of</p><img class="lengkung" data-img="fotoUtama" alt="" style="width:9rem;margin:.5rem auto"><div class="nama" data-t="pasangan"></div><p>Kepada Yth.<br><b id="tamu">Bapak/Ibu/Saudara/i</b></p><button id="bukaBtn">Buka undangan</button></div></div>
 <main>
-<section class="warna"><p>Kami akan menikah</p><h1 class="nama" data-t="pasangan"></h1><p data-t="tanggalTeks"></p><img class="lengkung" data-img="fotoUtama" alt="Foto kedua mempelai"></section>
-<section><p data-t="kutipan"></p><p><b data-t="sumber"></b></p></section>
-<section class="warna"><h2>Kedua mempelai</h2><img class="lengkung" data-img="fotoPria" alt="Mempelai pria"><h3 class="nama" data-t="pria"></h3><p data-t="ortuPria"></p><p class="nama">&amp;</p><img class="lengkung" data-img="fotoWanita" alt="Mempelai wanita"><h3 class="nama" data-t="wanita"></h3><p data-t="ortuWanita"></p></section>
-<section><h2>Menuju hari bahagia</h2><div class="hitung" id="hitung"></div><div id="acara"></div><a class="btn" id="peta" target="_blank" rel="noopener">Buka peta lokasi</a><a class="btn" id="kalender" target="_blank" rel="noopener">Simpan ke kalender</a></section>
+<section class="warna" id="home"><p>The Wedding of</p><h1 class="nama" data-t="pasangan"></h1><p data-t="tanggalTeks"></p><img class="lengkung" data-img="fotoUtama" alt="Foto kedua mempelai"><a class="btn" href="#date">Save the Date</a></section>
+<section><p data-t="kutipan"></p><p><b data-t="sumber"></b></p><h2 data-t="salam"></h2><p>Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.</p></section>
+<section class="warna" id="mempelai"><h2>Kedua mempelai</h2><img class="lengkung" data-img="fotoPria" alt="Mempelai pria"><h3 class="nama" data-t="pria"></h3><p data-t="ortuPria"></p><a class="btn" data-link="igPria">Instagram</a><p class="nama">&amp;</p><img class="lengkung" data-img="fotoWanita" alt="Mempelai wanita"><h3 class="nama" data-t="wanita"></h3><p data-t="ortuWanita"></p><a class="btn" data-link="igWanita">Instagram</a></section>
+<section id="secCerita"><h2>Love Story</h2><div id="cerita"></div></section>
+<section id="date"><h2>Save the Date</h2><div class="hitung" id="hitung"></div><div id="acara"></div><a class="btn" id="peta" target="_blank" rel="noopener">Buka peta lokasi</a><a class="btn" id="kalender" target="_blank" rel="noopener">Simpan ke kalender</a></section>
+<section class="warna" id="secLive"><h2>Live Streaming</h2><p>Saksikan acara kami secara daring.</p><a class="btn" data-link="live">Tonton siaran</a></section>
 <section class="warna" id="secDress"><h2>Dress code</h2><p data-t="dressNama"></p></section>
-<section id="secGaleri"><h2>Galeri kami</h2><div class="galeri" id="galeri"></div></section>
+<section id="galeriSec"><h2>Galeri kami</h2><div class="galeri" id="galeri"></div></section>
 <section class="warna" id="secTurut"><h2>Turut mengundang</h2><div id="turut"></div></section>
-<section id="secHadiah"><h2>Tanda kasih</h2><p data-t="rekening" style="white-space:pre-line"></p></section>
+<section id="secHadiah"><h2>Amplop Digital</h2><p>Doa restu Anda sangat berarti. Jika ingin memberi tanda kasih, silakan melalui:</p><details><summary class="btn">Kirim Hadiah</summary><div id="rek"></div><p data-t="alamatHadiah" style="white-space:pre-line"></p></details></section>
 
 <section class="warna"><p>Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p><p class="nama" data-t="pasangan"></p></section>
-<section id="secTamu"><h2>Buku tamu &amp; ucapan</h2><div><input id="rNama" placeholder="Nama Anda" aria-label="Nama" maxlength="60"><select id="rHadir" aria-label="Kehadiran"><option>Hadir</option><option>Tidak dapat hadir</option></select><textarea id="rPesan" rows="3" placeholder="Ucapan selamat dan doa" aria-label="Ucapan" maxlength="500"></textarea><button id="simpan">Kirim ucapan</button><button id="kirim">Konfirmasi lewat WhatsApp</button><p id="status" role="status"></p></div><div id="daftar"></div></section>
+<section id="secTamu"><h2>Buku tamu &amp; ucapan</h2><div><input id="rNama" placeholder="Nama Anda" aria-label="Nama" maxlength="60"><select id="rHadir" aria-label="Kehadiran"><option>Hadir</option><option>Tidak dapat hadir</option></select><textarea id="rPesan" rows="3" placeholder="Ucapan selamat dan doa" aria-label="Ucapan" maxlength="500"></textarea><button id="simpan">Kirim ucapan</button><button id="kirim">Konfirmasi lewat WhatsApp</button><p id="status" role="status"></p><p id="jumlah"></p></div><div id="daftar"></div></section>
 </main>
+<nav><a href="#home">Home</a><a href="#mempelai">Mempelai</a><a href="#date">Tanggal</a><a href="#galeriSec">Galeri</a><a href="#secTamu">Ucapan</a></nav>
 <button id="musik" hidden>Musik</button><dialog id="besar" onclick="this.close()"><img alt="Foto diperbesar"></dialog><audio id="lagu" loop></audio>
 <script>
 const $=id=>document.getElementById(id), el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
@@ -44,7 +51,7 @@ const P=new URLSearchParams(location.search), kode=(P.get("acara")||"").replace(
 const contoh={pria:"Yohanes",wanita:"Maria",ortuPria:"Putra dari Bapak … dan Ibu …",ortuWanita:"Putri dari Bapak … dan Ibu …",tanggal:"2027-06-12",zona:"+09:00",
 kutipan:"Demikianlah mereka bukan lagi dua, melainkan satu.",sumber:"Matius 19:6",
 acara:[{nama:"Pemberkatan Nikah",jam:"10:00",tempat:"Nama gereja",alamat:"Jayapura"},{nama:"Resepsi",jam:"18:00",tempat:"Nama gedung",alamat:"Jayapura"}],
-warna:"#8A9A7B",dressNama:"Sage green",galeri:[],turut:"Keluarga mempelai pria:\nKel. Bapak …\nKeluarga mempelai wanita:\nKel. Bapak …",rekening:"",wa:""};
+salam:"Salam sejahtera",cerita:"Awal cerita: Berawal dari perkenalan sederhana, kami saling mengenal lebih dekat.\nLamaran: Dengan restu keluarga, kami melangkah ke tahap yang lebih serius.\nPernikahan: Kini kami tiba di hari yang dinantikan.",live:"https://youtube.com",rekening:"Nama Bank | 12345678 | Nama Penerima",warna:"#8A9A7B",dressNama:"Sage green",galeri:[],turut:"Keluarga mempelai pria:\nKel. Bapak …\nKeluarga mempelai wanita:\nKel. Bapak …",wa:""};
 const bingkai=t=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="300" height="400" fill="#ccc"/><text x="150" y="205" font-family="sans-serif" font-size="22" text-anchor="middle" fill="#333">${t}</text></svg>`)+"|"+t;
 contoh.galeri=["Foto prewedding","Foto lamaran","Video singkat","Foto keluarga"].map(bingkai);
 function tampil(d){
@@ -68,10 +75,13 @@ function tampil(d){
   else{m=el("img");m.src=u;m.alt=ket||"Foto mempelai";m.loading="lazy";m.onclick=()=>{$("besar").firstChild.src=u;$("besar").showModal()}}
   const fg=el("figure");fg.append(m);if(ket)fg.append(el("figcaption",ket));$("galeri").append(fg)});
  (d.turut||"").split("\n").map(x=>x.trim()).filter(Boolean).forEach(x=>$("turut").append(x.endsWith(":")?el("h3",x.slice(0,-1)):el("div",x)));
- $("secGaleri").hidden=!d.galeri.length;$("secTurut").hidden=!d.turut;$("secHadiah").hidden=!d.rekening;$("secDress").hidden=!d.dressNama;const demo=!kode, url=d.script||"";
+ $("galeriSec").hidden=!d.galeri.length;$("secTurut").hidden=!d.turut;$("secHadiah").hidden=!d.rekening&&!d.alamatHadiah;
+ (d.rekening||"").split("\n").filter(x=>x.trim()).forEach(x=>{const[bank,no,an]=x.split("|").map(y=>y.trim()),k=el("div");k.className="kartu";k.append(el("b",bank));if(no){const b=el("button","Salin");b.onclick=()=>navigator.clipboard.writeText(no).then(()=>b.textContent="Tersalin").catch(()=>b.textContent="Salin manual");k.append(el("h3",no),el("div",an||""),b)}$("rek").append(k)});
+ (d.cerita||"").split("\n").filter(x=>x.trim()).forEach(x=>{const[j,...r]=x.split(":"),k=el("div");k.className="kartu";k.append(el("h3",j),el("p",r.join(":").trim()));$("cerita").append(k)});$("secCerita").hidden=!d.cerita;
+ document.querySelectorAll("[data-link]").forEach(a=>{const u=d[a.dataset.link]||"";a.hidden=!/^https:\/\//.test(u);a.href=u;a.target="_blank";a.rel="noopener"});$("secLive").hidden=!/^https:\/\//.test(d.live||"");$("secDress").hidden=!d.dressNama;const demo=!kode, url=d.script||"";
  $("kirim").hidden=!d.wa;$("simpan").hidden=!url&&!demo;$("secTamu").hidden=!url&&!demo&&!d.wa;
  const kartu=u=>{const k=el("div");k.className="ucapan";k.append(el("b",u.nama),el("small"," · "+u.hadir),el("div",u.pesan));return k};
- const muat=()=>fetch(url+"?acara="+kode).then(r=>r.json()).then(x=>$("daftar").replaceChildren(...x.map(kartu))).catch(()=>{$("status").textContent="Ucapan belum dapat dimuat."});
+ const muat=()=>fetch(url+"?acara="+kode).then(r=>r.json()).then(x=>{$("daftar").replaceChildren(...x.map(kartu));const h=x.filter(u=>u.hadir==="Hadir").length;$("jumlah").textContent=`${h} Hadir · ${x.length-h} Tidak hadir`}).catch(()=>{$("status").textContent="Ucapan belum dapat dimuat."});
  if(demo)$("daftar").append(kartu({nama:"Contoh tamu",hadir:"Hadir",pesan:"Selamat menempuh hidup baru. Tuhan memberkati."}));else if(url)muat();
  $("simpan").onclick=()=>{const u={nama:$("rNama").value.trim(),hadir:$("rHadir").value,pesan:$("rPesan").value.trim()};
   if(!u.nama||!u.pesan){$("status").textContent="Isi nama dan ucapan terlebih dahulu.";return}
@@ -81,6 +91,11 @@ function tampil(d){
  $("kirim").onclick=()=>window.open(`https://wa.me/${d.wa}?text=${encodeURIComponent(`Konfirmasi ${d.pasangan}\nNama: ${$("rNama").value}\nKehadiran: ${$("rHadir").value}\nUcapan: ${$("rPesan").value}`)}`);
  if(d.musik)$("lagu").src=d.musik;
 }
+const daun=[0,72,144,216,288].map(r=>`<ellipse cy="-13" rx="8" ry="13" transform="rotate(${r})"/>`).join("");
+const hias=`<g transform="translate(28 28)">${daun}<circle r="6" fill="#fff"/></g><g transform="translate(70 18) scale(.6)">${daun}</g><g transform="translate(16 74) scale(.5)">${daun}</g><path d="M28 28Q70 45 92 8M28 28Q38 75 8 96" fill="none" stroke="currentColor" stroke-width="2"/>`;
+document.querySelectorAll("main section, #sampul .pintu").forEach(sec=>["left:0;top:0","right:0;bottom:0;transform:rotate(180deg)"].forEach(pos=>sec.insertAdjacentHTML("beforeend",`<svg class="bunga" style="${pos}" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${hias}</svg>`)));
+document.querySelectorAll(".pintu").forEach(p=>p.style.color="var(--on)");
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("sembunyi");io.unobserve(e.target)}}));document.querySelectorAll("main section").forEach(x=>{x.classList.add("sembunyi");io.observe(x)})}
 if(P.get("to")){$("tamu").textContent=P.get("to");$("rNama").value=P.get("to")}
 $("bukaBtn").onclick=()=>{$("sampul").classList.add("buka");const l=$("lagu");if(l.getAttribute("src")){$("musik").hidden=false;l.play().catch(()=>{})}};
 $("musik").onclick=()=>{const l=$("lagu");l.paused?l.play():l.pause()};

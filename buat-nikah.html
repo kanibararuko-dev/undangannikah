@@ -7,7 +7,7 @@ const F=[["kode","Kode acara (huruf kecil, angka, -)"],["pria","Nama mempelai pr
 ["warna","Warna dress code (menjadi warna tema)","color","#8A9A7B"],["dressNama","Nama warna dress code"],["kutipan","Ayat / kutipan","area"],["sumber","Sumber kutipan"],
 ["fotoUtama","File foto berdua","text","foto/berdua.jpg"],["fotoPria","File foto pria","text","foto/pria.jpg"],["fotoWanita","File foto wanita","text","foto/wanita.jpg"],
 ["galeri","Galeri: satu per baris (file foto, file mp4, atau link YouTube; keterangan setelah tanda |)","area"],["turut","Turut mengundang: satu nama per baris; judul kelompok diakhiri tanda :","area"],
-["rekening","Rekening tanda kasih (boleh kosong)","area"],["wa","WhatsApp konfirmasi (62...)"],["musik","File musik (boleh kosong)"],["tamu","Daftar tamu, satu per baris","area"]];
+["rekening","Rekening tanda kasih (boleh kosong)","area"],["wa","WhatsApp konfirmasi (62...)"],["musik","File musik (boleh kosong)"],["script","URL Apps Script buku tamu (diakhiri /exec)"],["tamu","Daftar tamu, satu per baris","area"]];
 const $=id=>document.getElementById(id);
 F.forEach(([id,t,j="text",v=""])=>{const l=document.createElement("label"),i=document.createElement(j==="area"?"textarea":j==="zona"?"select":"input");l.textContent=t;i.id=id;
  if(j==="zona")[["+09:00","WIT"],["+08:00","WITA"],["+07:00","WIB"]].forEach(([a,b])=>i.add(new Option(b,a)));else{if(j!=="area")i.type=j;else i.rows=4;i.value=v}
